@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      # bluepy (mppsolar's BLE extra) is an sdist that needs glib headers; ESPHome does not use it.
+      - run: uv sync --locked --no-install-package bluepy
+      # Throwaway values in the example's shape, so `!secret` resolves; no real credential is used.
+      - name: Dummy secrets.yaml
+        run: |
+          sed "s/api_encryption_key: .*/api_encryption_key: \"$(openssl rand -base64 32)\"/" \
+            secrets.yaml.example > secrets.yaml
+      # Validates jkbms.yaml (schema, pins, the jk_bms_ble external component) without compiling firmware.
+      - run: uv run --no-sync esphome config jkbms.yaml
