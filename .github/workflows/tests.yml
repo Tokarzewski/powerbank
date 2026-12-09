@@ -26,7 +26,7 @@ jobs:
       # Throwaway values in the example's shape, so `!secret` resolves; no real credential is used.
       - name: Dummy secrets.yaml
         run: |
-          sed "s/api_encryption_key: .*/api_encryption_key: \"$(openssl rand -base64 32)\"/" \
+          sed "s|api_encryption_key: .*|api_encryption_key: \"$(openssl rand -base64 32)\"|" \
             secrets.yaml.example > secrets.yaml
       # Validates jkbms.yaml (schema, pins, the jk_bms_ble external component) without compiling firmware.
       - run: uv run --no-sync esphome config jkbms.yaml
