@@ -81,7 +81,7 @@ sensor:
       name: "SoC"
     capacity_remaining:
       name: "Capacity Remaining"
-    total_battery_capacity_setting:
+    full_charge_capacity:
       name: "Total Capacity"
     charging_cycles:
       name: "Cycles"
@@ -93,8 +93,6 @@ sensor:
       name: "Balancing Current"
     heating_current:
       name: "Heating Current"
-    errors_bitmask:
-      name: "Errors Bitmask"
     min_cell_voltage:
       name: "Cell Min Voltage"
     max_cell_voltage:
@@ -111,7 +109,7 @@ sensor:
       name: "Temp Sensor 1"
     temperature_sensor_2:
       name: "Temp Sensor 2"
-    power_tube_temperature:
+    mosfet_temperature:
       name: "MOSFET Temp"
     cell_voltage_1:
       name: "Cell 1 Voltage"
@@ -151,9 +149,11 @@ text_sensor:
     jk_bms_ble_id: bms0
     errors:
       name: "Errors"
+    errors_bitmask_hex:
+      name: "Errors Bitmask"
     total_runtime_formatted:
       name: "Total Runtime Formatted"
-    operation_status:
+    balancer_status:
       name: "Operation Status"
 
 switch:
@@ -187,7 +187,7 @@ number:
       name: "Cell UVP"
     cell_voltage_undervoltage_recovery:
       name: "Cell UVP Recovery"
-    balance_starting_voltage:
+    balancing_start_voltage:
       name: "Balance Starting Voltage"
     total_battery_capacity:
       name: "Total Battery Capacity"
@@ -213,9 +213,9 @@ number:
       name: "Charge UTP"
     charge_undertemperature_protection_recovery:
       name: "Charge UTP Recovery"
-    power_tube_overtemperature_protection:
+    mosfet_overtemperature_protection:
       name: "MOSFET OTP"
-    power_tube_overtemperature_protection_recovery:
+    mosfet_overtemperature_protection_recovery:
       name: "MOSFET OTP Recovery"
     cell_count:
       name: "Cell Count"
